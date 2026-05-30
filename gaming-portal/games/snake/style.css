@@ -1,0 +1,142 @@
+:root {
+    /* Matching Main Portal Colors */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --text: #f8fafc;
+    --score-color: #22c55e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    background: var(--bg-color); 
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+}
+
+.game-container { 
+    position: relative; 
+    width: 100%; 
+    max-width: 400px; 
+    background: var(--card-bg); 
+    border: 2px solid var(--primary); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.ui-panel { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 15px; 
+    z-index: 10; 
+    background: rgba(15, 23, 42, 0.9); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.highlight { font-weight: bold; color: var(--score-color); font-size: 1.1rem; }
+
+.back-btn { 
+    color: #fff; 
+    text-decoration: none; 
+    background: #e11d48; 
+    padding: 4px 12px; 
+    border-radius: 6px; 
+    font-weight: bold; 
+    transition: 0.3s;
+}
+.back-btn:hover { background: #be123c; }
+
+canvas { 
+    background: var(--bg-color); 
+    display: block; 
+    margin-top: 55px; /* Push below the UI panel */
+    width: 100%;
+}
+
+/* Overlays */
+.overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(15, 23, 42, 0.85); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 20; 
+    backdrop-filter: blur(5px);
+}
+
+.overlay-content { text-align: center; padding: 20px; }
+.overlay h1, .overlay h2 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+.overlay p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5; }
+
+.overlay button { 
+    padding: 10px 24px; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    background: var(--primary); 
+    border: none; 
+    color: white; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    transition: 0.3s;
+}
+.overlay button:hover { background: #2563eb; transform: translateY(-2px); }
+
+/* --- Mobile Controls Setup --- */
+.mobile-controls {
+    display: none; /* Hidden on Desktop */
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.ctrl-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-ctrl {
+    background: var(--card-bg);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-ctrl:active { background: var(--primary); color: white; transform: scale(0.95); }
+.btn-pause { background: var(--primary); color: white; }
+
+/* Show Controls ONLY on Mobile (Screens under 768px) */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex; 
+    }
+}

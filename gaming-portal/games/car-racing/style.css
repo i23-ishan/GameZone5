@@ -1,0 +1,17 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #333; font-family: sans-serif; overflow: hidden; }
+
+.game-container { position: relative; width: 400px; height: 600px; background: #222; border: 4px solid #555; border-radius: 10px; overflow: hidden; }
+
+.ui-panel { position: absolute; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; padding: 10px; color: white; z-index: 10; background: rgba(0,0,0,0.7); }
+.back-btn { color: #fff; text-decoration: none; background: #e11d48; padding: 2px 8px; border-radius: 4px; }
+
+.start-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 20; }
+.start-screen h2 { font-size: 2.5rem; margin-bottom: 10px; color: #3b82f6; }
+.start-screen button { margin-top: 20px; padding: 10px 20px; font-size: 1.2rem; cursor: pointer; background: #22c55e; border: none; color: white; border-radius: 5px; }
+
+.game-area { width: 100%; height: 100%; position: relative; background: #444; border-left: 5px dashed white; border-right: 5px dashed white; }
+
+.car { position: absolute; width: 50px; height: 90px; bottom: 20px; left: 175px; background-image: url('../../assets/player-car.png'); background-size: cover; z-index: 5; }
+.enemy { position: absolute; width: 50px; height: 90px; background-image: url('../../assets/enemy-car.png'); background-size: cover; z-index: 4; }
+.line { position: absolute; width: 10px; height: 100px; background: white; left: 195px; }

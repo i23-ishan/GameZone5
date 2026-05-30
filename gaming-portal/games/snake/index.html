@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake - Arcade Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <div class="ui-panel">
+                <p>Score: <span id="score" class="highlight">0</span></p>
+                <p>Level: <span id="level" class="highlight">1</span></p>
+                <a href="../../index.html" class="back-btn">Exit</a>
+            </div>
+            
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <div class="overlay" id="pauseOverlay" style="display: none;">
+                <div class="overlay-content">
+                    <h2>PAUSED</h2>
+                    <p>Tap here or Press [ SPACE ] to Resume</p>
+                </div>
+            </div>
+
+            <div class="overlay" id="startScreen">
+                <div class="overlay-content">
+                    <h1 id="screenTitle">Classic Snake</h1>
+                    <p id="screenMsg">Use Arrow Keys or Mobile Controls to steer.</p>
+                    <button onclick="startGame()">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls">
+            <button class="btn-ctrl" onclick="setDirection('UP')">▲</button>
+            <div class="ctrl-row">
+                <button class="btn-ctrl" onclick="setDirection('LEFT')">◀</button>
+                <button class="btn-ctrl btn-pause" onclick="togglePause()">⏸</button>
+                <button class="btn-ctrl" onclick="setDirection('RIGHT')">▶</button>
+            </div>
+            <button class="btn-ctrl" onclick="setDirection('DOWN')">▼</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
